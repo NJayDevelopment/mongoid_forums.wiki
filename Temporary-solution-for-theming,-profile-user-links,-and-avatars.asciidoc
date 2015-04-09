@@ -1,0 +1,15 @@
+Currently we don't have built in configuration setting for theming, profile user links, and avatars. We're working hard on adding them, and would be more than happy to accept PRs for these! However, as a temporary solution you can (as with any Rails engine) override models, views, and controllers. mongoid-forums.heroku.com does this to provide Bootstrap 3 (overriding the views for theming), Redis caching (overriding controllers and models), and announcements (overriding controllers). 
+
+To do the same, check out this page: http://edgeguides.rubyonrails.org/engines.html#overriding-models-and-controllers
+
+If you need to really override anything, create a file in your app that corresponds (name wise) to the engines file.
+For example, overriding the Topic model can be done by:
+Creating a file at app/models/mongoid_forums/topic.rb with the exact contents of https://github.com/NJayDevelopment/mongoid_forums/blob/master/app/models/mongoid_forums/topic.rb
+Please note however, you should try to use class evals for overriding methods.
+
+Now you can modify it to your hearts desire, and Rails will use that model instead of the one defined by the engine.
+
+Additionally, since copying each view would be a hassle, we created a generator you can run to copy all the views over:
+`rails g mongoid_forums:views`
+
+We will be soon adding a nicer method for layouts, gravatar, and user links. The above method will work but we hope you can wait for the new features (or even better be the first to contribute it to us)! 
