@@ -1,15 +1,36 @@
 Currently we don't have built in configuration setting for theming, profile user links, and avatars. We're working hard on adding them, and would be more than happy to accept PRs for these! However, as a temporary solution you can (as with any Rails engine) override models, views, and controllers. mongoid-forums.heroku.com does this to provide Bootstrap 3 (overriding the views for theming), Redis caching (overriding controllers and models), and announcements (overriding controllers). 
 
-To do the same, check out this page: http://edgeguides.rubyonrails.org/engines.html#overriding-models-and-controllers
+## Extending Classes
 
+All of MongoidForum's business logic (models, controllers, helpers, etc) can easily be extended / overridden to meet your exact requirements using standard Ruby idioms.
 
-# True overriding 
-If you need to really override anything, create a file in your app that corresponds (name wise) to the engines file.
-For example, overriding the Topic model can be done by:
-Creating a file at app/models/mongoid_forums/topic.rb with the exact contents of https://github.com/NJayDevelopment/mongoid_forums/blob/master/app/models/mongoid_forums/topic.rb
-Please note however, you should try to use class evals for overriding methods.
+Standard practice for including such changes in your application or extension is to create a directory app/decorators. place file within the relevant app/decorators/models or app/decorators/controllers directory with the original class name with _decorator appended.
 
-Now you can modify it to your hearts desire, and Rails will use that model instead of the one defined by the engine.
+### Adding a custom method to the Post model:
+
+```ruby
+# app/decorators/models/mongoid_forums/post_decorator.rb
+
+MongoidForums::Post.class_eval do
+  def some_method
+    ...
+  end
+end
+```
+
+### Adding a custom method to the PostsController:
+
+```ruby
+# app/decorators/controllers/mongoid_forums/posts_controller_decorator.rb
+
+MongoidForums::PostsController.class_eval do
+  def some_action
+    ...
+  end
+end
+```
+
+The exact same format can be used to redefine an existing method.
 
 # Views generator
 Additionally, since copying each view would be a hassle, we created a generator you can run to copy all the views over:
