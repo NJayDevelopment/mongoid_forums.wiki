@@ -2,6 +2,8 @@ Currently we don't have built in configuration setting for theming, profile user
 
 To do the same, check out this page: http://edgeguides.rubyonrails.org/engines.html#overriding-models-and-controllers
 
+
+# True overriding 
 If you need to really override anything, create a file in your app that corresponds (name wise) to the engines file.
 For example, overriding the Topic model can be done by:
 Creating a file at app/models/mongoid_forums/topic.rb with the exact contents of https://github.com/NJayDevelopment/mongoid_forums/blob/master/app/models/mongoid_forums/topic.rb
@@ -9,7 +11,10 @@ Please note however, you should try to use class evals for overriding methods.
 
 Now you can modify it to your hearts desire, and Rails will use that model instead of the one defined by the engine.
 
+# Views generator
 Additionally, since copying each view would be a hassle, we created a generator you can run to copy all the views over:
 `rails g mongoid_forums:views`
 
+
+# Plans for the future
 We will be soon adding a nicer method for layouts, gravatar, and user links. The above method will work but we hope you can wait for the new features (or even better be the first to contribute it to us)! 
